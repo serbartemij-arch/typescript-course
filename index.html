@@ -2,7 +2,7 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="author" content="Artem">
 <title>TypeScript — Code. Learn. Create.</title>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
@@ -170,6 +170,117 @@ footer .sign{margin-top:8px}
 @media(max-width:1000px){.hero,.about,.prac,.lh{grid-template-columns:1fr}.hero{min-height:0}.photo.hp{min-height:380px}.about .photo{order:-1;min-height:380px}.grid>*,.why>.wb{grid-column:1/-1!important}.lc.pic .t{max-width:100%}.lc.pic .im{position:relative;width:100%;height:170px;clip-path:none;margin:-4px 0 20px;border-radius:16px}.lc.pic{justify-content:flex-start;flex-direction:column-reverse}.lc.pic .num{z-index:2}}
 @media(max-width:760px){.top nav{display:none;position:absolute;top:60px;left:0;right:0;flex-direction:column;background:rgba(255,255,255,.96);border-radius:24px;padding:10px}.top.open nav{display:flex}.burger{display:block}.facts,.cols,.pb ul{grid-template-columns:1fr}.btn{width:100%;text-align:center}.hb .row{flex-direction:column;align-items:stretch}.lnav .btn{width:auto;flex:1}.page{padding:20px 16px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+/* ===== АДАПТИВ: ПК + ПЛАНШЕТ + ТЕЛЕФОН ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+img{max-width:100%}
+.hero>*,.about>*,.prac>*,.lh>*,.cols>*,.grid>*,.why>*{min-width:0}
+.page,.pb,.code,.out,.err{min-width:0;max-width:100%}
+.page{overflow-wrap:break-word}
+.page code{overflow-wrap:anywhere}
+.code pre code{overflow-wrap:normal}
+.code pre,.out pre,.err pre{-webkit-overflow-scrolling:touch}
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:18px 0}
+.tbl table{margin:0;min-width:480px}
+/* дуже широкі екрани: контент не розтягується безкінечно */
+@media(min-width:1700px){
+  .hero,.sec,.prac,.fin,footer,#lesson{max-width:1700px;margin-left:auto;margin-right:auto}
+  .top{max-width:1672px;margin:0 auto}
+  body{font-size:18px}
+}
+/* планшет / малий ноутбук */
+@media(max-width:1000px){
+  .top{left:10px;right:10px}
+  .hb{min-height:480px}
+  .hb p{max-width:56ch}
+  .lc{min-height:280px}
+  .lc1,.lc6{min-height:320px}
+  .why .wb{min-height:240px}
+  .prac .photo{min-height:340px}
+  .prac{padding:0 10px}
+  .about .photo{border-radius:140px 28px 28px 28px}
+  .lh .photo{min-height:260px;border-radius:120px 28px 28px 28px}
+  .lh{padding-top:14px}
+}
+/* телефон */
+@media(max-width:760px){
+  body{font-size:16px;line-height:1.65}
+  :root{--r:22px}
+  .top{top:8px;left:8px;right:8px;padding:6px 6px 6px 14px}
+  .brand{font-size:17px}
+  .burger{padding:10px 16px;min-height:40px}
+  .top nav a{padding:14px 18px;font-size:14px}
+  .hero{padding:64px 8px 8px;gap:8px}
+  .hb{min-height:0;padding:70px 20px 24px}
+  .hb .px{top:22px;left:20px;font-size:12px;z-index:2}
+  .cw{top:46px;right:-2%;font-size:clamp(64px,22vw,110px);opacity:.9}
+  .hb h1{font-size:clamp(46px,17vw,84px);margin-top:70px}
+  .hb p{margin-bottom:20px}
+  .photo.hp{min-height:300px}
+  .photo .glass{left:10px;right:10px;bottom:10px;max-width:none;padding:14px 16px}
+  .sec{padding:48px 16px}
+  .h2{font-size:clamp(30px,10.5vw,52px);line-height:1}
+  .about .photo{min-height:300px;border-radius:100px 22px 22px 22px}
+  .about{gap:22px}
+  .facts{gap:8px}
+  .why{gap:8px}
+  .why>header{margin-bottom:8px}
+  .wb{min-height:200px;padding:22px}
+  .wb .n{font-size:clamp(90px,30vw,140px)}
+  .grid{gap:8px}
+  .lc{min-height:230px;padding:22px 18px}
+  .lc:hover{transform:none}
+  .lc .num{top:20px;left:18px}
+  .lc.pic{padding-top:56px}
+  .lc.pic .im{margin:16px 0 0!important}
+  .lc .meta{flex-wrap:wrap}
+  .lc .go{padding:12px 20px}
+  .prog>header{margin-bottom:20px}
+  .prac{padding:0 8px;gap:8px}
+  .prac .photo{min-height:240px}
+  .pb{padding:26px 18px;gap:18px}
+  .pb .h2{font-size:clamp(28px,9.5vw,44px)}
+  .code pre{font-size:12.5px;padding:44px 14px 16px;line-height:1.6}
+  .fin{margin:8px;padding:48px 20px}
+  .fin .h2{font-size:clamp(36px,12.5vw,64px)}
+  footer{padding:32px 16px 28px;flex-direction:column;align-items:flex-start}
+  footer nav{flex-wrap:wrap;gap:8px 18px}
+  /* сторінка уроку */
+  #lesson{padding-top:70px}
+  .lh{padding:10px 16px 18px;gap:18px}
+  .lh h1{font-size:clamp(32px,10.5vw,52px)}
+  .lh p.sub{font-size:17px}
+  .lh .photo{min-height:200px;border-radius:80px 22px 22px 22px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:4px 16px 16px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:0 0 auto;white-space:nowrap;padding:10px 18px;min-height:42px}
+  .page{margin:0 8px;padding:22px 16px}
+  .page h2{font-size:clamp(25px,7.5vw,34px)}
+  .page .word p{font-size:17px}
+  .cards{grid-template-columns:1fr;gap:10px}
+  .note,.imp,.tip,.bad,.real,.author{padding:14px 16px}
+  .task{padding:14px 16px}
+  .tbl table{min-width:440px}
+  td,th{padding:10px 12px;font-size:14px}
+  .lnav{padding:18px 8px 40px;flex-wrap:wrap}
+  .lnav .btn{flex:1 1 calc(50% - 6px);padding:15px 12px}
+  .lnav #prev{order:1}.lnav #next{order:2}.lnav a.btn{order:3;flex-basis:100%}
+  .cp{padding:6px 12px;min-height:30px}
+  .toast{bottom:calc(20px + env(safe-area-inset-bottom));max-width:calc(100vw - 32px);text-align:center}
+}
+@media(max-width:380px){
+  .brand{font-size:16px}
+  .hb h1{font-size:44px}
+  .btn{padding:15px 18px;font-size:15px}
+}
+/* на пристроях без наведення — без «стрибків» і sticky-hover */
+@media(hover:none){
+  .btn:hover,.lc:hover{transform:none}
+  .photo:hover img,.lc.pic:hover .im{transform:none}
+}
+/* горизонтальний телефон / низькі екрани */
+@media(max-height:500px) and (orientation:landscape){
+  .hero{min-height:0}.hb{min-height:0}
+}
 </style>
 </head>
 <body>
@@ -6412,6 +6523,8 @@ function renderLesson(){
   const h = $('himg'); h.alt = l.title; fb(h, l.bg); h.src = U(PH[L]);
   $('tabs').innerHTML = l.tabs.map((t,i)=>`<button class="${i===T?'on':''}" onclick="location.hash='l/${L}/${i}'">${t.name}</button>`).join('');
   $('page').innerHTML = l.tabs[T].html;
+  $('page').querySelectorAll('table').forEach(t=>{const w=document.createElement('div');w.className='tbl';t.replaceWith(w);w.appendChild(t)});
+  const on=$('tabs').querySelector('.on');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest',inline:'center'});
   $('page').style.animation='none'; $('page').offsetWidth; $('page').style.animation='';
   // Смужка відображає ПОТОЧНУ позицію в курсі: назад — зменшується, вперед — росте.
   const total = LESSONS.reduce((n, x) => n + x.tabs.length, 0);
@@ -6456,6 +6569,7 @@ document.addEventListener('click', e => {
 
 addEventListener('hashchange', route);
 renderGrid(); route();
+
 </script>
 </body>
 </html>
