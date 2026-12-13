@@ -2,7 +2,7 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
 <meta name="author" content="Artem">
 <title>TypeScript — Code. Learn. Create.</title>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
@@ -280,6 +280,26 @@ img{max-width:100%}
 /* горизонтальний телефон / низькі екрани */
 @media(max-height:500px) and (orientation:landscape){
   .hero{min-height:0}.hb{min-height:0}
+}
+/* ===== ЖОДНОГО ГОРИЗОНТАЛЬНОГО СКРОЛУ / ЗУМУ-ВІД'ЄМНОГО ===== */
+html{overflow-x:hidden;max-width:100%;overscroll-behavior-x:none}
+body{overflow-x:hidden;overflow-x:clip;max-width:100%;position:relative}
+.hero,.sec,.prac,.fin,footer,#lesson,.lh,.page,.tabs{max-width:100%}
+.hero,.sec,.prac,.fin,footer,.photo,.hb,.pb,.lc,.wb{overflow-x:clip}
+/* шапка підлаштовується під ширину екрана */
+.top{box-sizing:border-box;width:auto;max-width:calc(100% - 16px);gap:8px;min-width:0}
+.brand{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.burger,.top nav{flex-shrink:0}
+@media(max-width:760px){
+  .top{left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right))}
+  .top nav{left:0;right:0;width:auto;box-sizing:border-box}
+  .brand{font-size:16px;gap:8px}
+  .brand b{padding:2px 7px;font-size:13px}
+  .burger{padding:8px 14px;min-height:38px;font-size:12px}
+}
+@media(max-width:380px){
+  .brand{font-size:15px}
+  .burger{padding:8px 12px}
 }
 </style>
 </head>
